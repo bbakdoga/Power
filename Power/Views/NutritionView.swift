@@ -20,6 +20,8 @@ struct NutritionView: View {
     @State private var analysisError: String?
     /// The day shown; new food is logged to it too.
     @State private var selectedDay = Calendar.current.startOfDay(for: .now)
+    /// The food being edited after tapping it in the list.
+    @State private var editingEntry: NutritionEntry?
 
     private var dayEntries: [NutritionEntry] {
         entries.on(selectedDay)
@@ -86,7 +88,14 @@ struct NutritionView: View {
                         )
                     } else {
                         ForEach(dayEntries) { entry in
-                            NutritionEntryRow(entry: entry)
+                            Button {
+                                editingEntry = entry
+                            } label: {
+                                NutritionEntryRow(entry: entry)
+                                    .contentShape(Rectangle())
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityHint("Edit this food")
                         }
                         .onDelete(perform: deleteDayEntries)
                     }
@@ -111,6 +120,9 @@ struct NutritionView: View {
                             .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
                     }
                 }
+            }
+            .sheet(item: $editingEntry) { entry in
+                EditNutritionEntryView(entry: entry)
             }
             .sheet(isPresented: $showingManualEntry) {
                 ManualNutritionEntryView()
@@ -393,6 +405,144 @@ private struct ManualNutritionEntryView: View {
         ))
         dismiss()
         didSave()
+    }
+}
+
+/// Edits a logged food: name, portion, nutrition and when it was eaten, or deletes it.
+/// Changes are only written back on Save, so Cancel leaves the entry untouched.
+private struct EditNutritionEntryView: View {
+    let entry: NutritionEntry
+
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.modelContext) private var context
+    @State private var name: String
+    @State private var date: Date
+    @State private var grams: Double
+    @State private var values: Values
+    /// When on, changing the portion scales calories and macros with it.
+    @State private var scalesWithPortion = true
+    /// The portion and nutrition that scaling is based on. Updated whenever a nutrition
+    /// value is typed in by hand, so scaling continues from what was entered.
+    @State private var baseGrams: Double
+    @State private var baseValues: Values
+
+    /// Calories and macros of the entry.
+    struct Values {
+        var calories: Double
+        var protein: Double
+        var carbohydrates: Double
+        var fat: Double
+
+        func scaled(by factor: Double) -> Values {
+            Values(calories: calories * factor, protein: protein * factor,
+                   carbohydrates: carbohydrates * factor, fat: fat * factor)
+        }
+    }
+
+    init(entry: NutritionEntry) {
+        self.entry = entry
+        let values = Values(calories: entry.calories, protein: entry.proteinGrams,
+                            carbohydrates: entry.carbohydrateGrams, fat: entry.fatGrams)
+        _name = State(initialValue: entry.name)
+        _date = State(initialValue: entry.date)
+        _grams = State(initialValue: entry.grams)
+        _values = State(initialValue: values)
+        _baseGrams = State(initialValue: entry.grams)
+        _baseValues = State(initialValue: values)
+    }
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section("Food") {
+                    TextField("Food name", text: $name)
+                    LabeledContent("Portion (g)") {
+                        TextField("Grams", value: portion, format: .number)
+                            .keyboardType(.decimalPad)
+                            .multilineTextAlignment(.trailing)
+                    }
+                    Toggle("Scale nutrition with portion", isOn: $scalesWithPortion)
+                        .onChange(of: scalesWithPortion) { _, isOn in
+                            // Scale from what's shown now, not from before scaling was off.
+                            if isOn { baseValues = values; baseGrams = grams }
+                        }
+                }
+
+                Section("Nutrition") {
+                    nutrientField("Calories", value: nutrient(\.calories))
+                    nutrientField("Protein (g)", value: nutrient(\.protein))
+                    nutrientField("Carbohydrates (g)", value: nutrient(\.carbohydrates))
+                    nutrientField("Fat (g)", value: nutrient(\.fat))
+                }
+
+                Section {
+                    DatePicker("Eaten", selection: $date, in: ...Date.now)
+                } footer: {
+                    Text("Change the day to move this food to another day.")
+                }
+
+                Section {
+                    Button("Delete Food", role: .destructive) {
+                        context.delete(entry)
+                        dismiss()
+                    }
+                }
+            }
+            .navigationTitle("Edit Food")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") { dismiss() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Save") { save() }
+                        .disabled(name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || grams <= 0)
+                }
+            }
+        }
+    }
+
+    /// The portion field. With scaling on, every new portion recalculates the nutrition
+    /// from the base values, so typing "1", "15", "150" ends up exactly right.
+    private var portion: Binding<Double> {
+        Binding {
+            grams
+        } set: { newGrams in
+            grams = newGrams
+            if scalesWithPortion, baseGrams > 0, newGrams > 0 {
+                values = baseValues.scaled(by: newGrams / baseGrams)
+            }
+        }
+    }
+
+    /// A nutrition field. Typing a value by hand makes it the new base for scaling.
+    private func nutrient(_ keyPath: WritableKeyPath<Values, Double>) -> Binding<Double> {
+        Binding {
+            values[keyPath: keyPath]
+        } set: { newValue in
+            values[keyPath: keyPath] = newValue
+            baseValues = values
+            baseGrams = grams
+        }
+    }
+
+    private func nutrientField(_ title: LocalizedStringKey, value: Binding<Double>) -> some View {
+        LabeledContent(title) {
+            TextField("0", value: value, format: .number.precision(.fractionLength(0...1)))
+                .keyboardType(.decimalPad)
+                .multilineTextAlignment(.trailing)
+        }
+    }
+
+    private func save() {
+        entry.name = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        entry.date = date
+        entry.grams = grams
+        entry.calories = max(values.calories, 0)
+        entry.proteinGrams = max(values.protein, 0)
+        entry.carbohydrateGrams = max(values.carbohydrates, 0)
+        entry.fatGrams = max(values.fat, 0)
+        dismiss()
     }
 }
 

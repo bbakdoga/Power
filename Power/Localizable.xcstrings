@@ -217,15 +217,15 @@
     },
     "%@, %lld kcal" : {
       "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@, %2$lld kcal"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
+            "value" : "%1$@, %2$lld kcal"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
             "value" : "%1$@, %2$lld kcal"
           }
         }
@@ -549,34 +549,6 @@
     },
     "%lld of %lld days logged · averages count logged days only" : {
       "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$lld of %#@days@ logged · averages count logged days only"
-          },
-          "substitutions" : {
-            "days" : {
-              "argNum" : 2,
-              "formatSpecifier" : "lld",
-              "variations" : {
-                "plural" : {
-                  "one" : {
-                    "stringUnit" : {
-                      "state" : "translated",
-                      "value" : "%arg day"
-                    }
-                  },
-                  "other" : {
-                    "stringUnit" : {
-                      "state" : "translated",
-                      "value" : "%arg days"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -598,6 +570,34 @@
                     "stringUnit" : {
                       "state" : "translated",
                       "value" : "%arg Tagen"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld of %#@days@ logged · averages count logged days only"
+          },
+          "substitutions" : {
+            "days" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg day"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg days"
                     }
                   }
                 }
@@ -2553,7 +2553,16 @@
       }
     },
     "Carbohydrates" : {},
-    "Carbohydrates (g)" : {},
+    "Carbohydrates (g)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kohlenhydrate (g)"
+          }
+        }
+      }
+    },
     "Carbs" : {
       "localizations" : {
         "de" : {
@@ -2610,6 +2619,16 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Foto ändern"
+          }
+        }
+      }
+    },
+    "Change the day to move this food to another day." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ändere das Datum, um dieses Essen auf einen anderen Tag zu verschieben."
           }
         }
       }
@@ -3041,6 +3060,16 @@
         }
       }
     },
+    "Delete Food" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Essen löschen"
+          }
+        }
+      }
+    },
     "Delete Program" : {
       "localizations" : {
         "de" : {
@@ -3211,6 +3240,16 @@
         }
       }
     },
+    "Eaten" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gegessen"
+          }
+        }
+      }
+    },
     "Edit" : {
       "localizations" : {
         "de" : {
@@ -3231,6 +3270,16 @@
         }
       }
     },
+    "Edit Food" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Essen bearbeiten"
+          }
+        }
+      }
+    },
     "Edit nutrition values" : {
       "localizations" : {
         "de" : {
@@ -3247,6 +3296,16 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Profil bearbeiten"
+          }
+        }
+      }
+    },
+    "Edit this food" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Essen bearbeiten"
           }
         }
       }
@@ -3456,7 +3515,16 @@
         }
       }
     },
-    "Fat (g)" : {},
+    "Fat (g)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fett (g)"
+          }
+        }
+      }
+    },
     "Favorite exercises" : {
       "localizations" : {
         "de" : {
@@ -3632,8 +3700,26 @@
         }
       }
     },
-    "Food" : {},
-    "Food name" : {},
+    "Food" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Essen"
+          }
+        }
+      }
+    },
+    "Food name" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name des Essens"
+          }
+        }
+      }
+    },
     "Food Search" : {},
     "Food suggestions" : {},
     "Format" : {
@@ -5934,7 +6020,16 @@
         }
       }
     },
-    "Portion (g)" : {},
+    "Portion (g)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Portion (g)"
+          }
+        }
+      }
+    },
     "Possible typos" : {
       "localizations" : {
         "de" : {
@@ -6147,7 +6242,16 @@
         }
       }
     },
-    "Protein (g)" : {},
+    "Protein (g)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Protein (g)"
+          }
+        }
+      }
+    },
     "Pull" : {
       "localizations" : {
         "de" : {
@@ -6667,6 +6771,16 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Sichert abgeschlossene Workouts und das von dir erfasste Körpergewicht in der Health-App und importiert dein Körpergewicht von deiner Waage oder aus der Health-App. Was genau geteilt wird, kannst du in der Health-App festlegen."
+          }
+        }
+      }
+    },
+    "Scale nutrition with portion" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nährwerte an Portion anpassen"
           }
         }
       }
