@@ -215,6 +215,22 @@
         }
       }
     },
+    "%@, %lld kcal" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$lld kcal"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$lld kcal"
+          }
+        }
+      }
+    },
     "%@, %lld sets" : {
       "localizations" : {
         "de" : {
@@ -531,6 +547,66 @@
         }
       }
     },
+    "%lld of %lld days logged · averages count logged days only" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld of %#@days@ logged · averages count logged days only"
+          },
+          "substitutions" : {
+            "days" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg day"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg days"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld von %#@days@ erfasst · Durchschnitte nur aus erfassten Tagen"
+          },
+          "substitutions" : {
+            "days" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg Tag"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg Tagen"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld of %lld exercises in lb" : {
       "localizations" : {
         "de" : {
@@ -549,34 +625,6 @@
     },
     "%lld of %lld workouts this week" : {
       "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$lld of %#@workouts@ this week"
-          },
-          "substitutions" : {
-            "workouts" : {
-              "argNum" : 2,
-              "formatSpecifier" : "lld",
-              "variations" : {
-                "plural" : {
-                  "one" : {
-                    "stringUnit" : {
-                      "state" : "translated",
-                      "value" : "%arg workout"
-                    }
-                  },
-                  "other" : {
-                    "stringUnit" : {
-                      "state" : "translated",
-                      "value" : "%arg workouts"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -598,6 +646,34 @@
                     "stringUnit" : {
                       "state" : "translated",
                       "value" : "%arg Workouts"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld of %#@workouts@ this week"
+          },
+          "substitutions" : {
+            "workouts" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg workout"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg workouts"
                     }
                   }
                 }
@@ -690,80 +766,12 @@
     },
     "%lld routines · %lld days a week" : {
       "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%#@routines@ · %#@days@"
-          },
-          "substitutions" : {
-            "routines" : {
-              "argNum" : 1,
-              "formatSpecifier" : "lld",
-              "variations" : {
-                "plural" : {
-                  "one" : {
-                    "stringUnit" : {
-                      "state" : "translated",
-                      "value" : "%arg routine"
-                    }
-                  },
-                  "other" : {
-                    "stringUnit" : {
-                      "state" : "translated",
-                      "value" : "%arg routines"
-                    }
-                  }
-                }
-              }
-            },
-            "days" : {
-              "argNum" : 2,
-              "formatSpecifier" : "lld",
-              "variations" : {
-                "plural" : {
-                  "one" : {
-                    "stringUnit" : {
-                      "state" : "translated",
-                      "value" : "%arg day a week"
-                    }
-                  },
-                  "other" : {
-                    "stringUnit" : {
-                      "state" : "translated",
-                      "value" : "%arg days a week"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%#@routines@ · %#@days@"
           },
           "substitutions" : {
-            "routines" : {
-              "argNum" : 1,
-              "formatSpecifier" : "lld",
-              "variations" : {
-                "plural" : {
-                  "one" : {
-                    "stringUnit" : {
-                      "state" : "translated",
-                      "value" : "%arg Routine"
-                    }
-                  },
-                  "other" : {
-                    "stringUnit" : {
-                      "state" : "translated",
-                      "value" : "%arg Routinen"
-                    }
-                  }
-                }
-              }
-            },
             "days" : {
               "argNum" : 2,
               "formatSpecifier" : "lld",
@@ -783,6 +791,74 @@
                   }
                 }
               }
+            },
+            "routines" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg Routine"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg Routinen"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@routines@ · %#@days@"
+          },
+          "substitutions" : {
+            "days" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg day a week"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg days a week"
+                    }
+                  }
+                }
+              }
+            },
+            "routines" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg routine"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg routines"
+                    }
+                  }
+                }
+              }
             }
           }
         }
@@ -790,24 +866,6 @@
     },
     "%lld routines, done in order" : {
       "localizations" : {
-        "en" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld routine"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld routines, done in order"
-                }
-              }
-            }
-          }
-        },
         "de" : {
           "variations" : {
             "plural" : {
@@ -821,6 +879,24 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%lld Routinen, der Reihe nach"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld routine"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld routines, done in order"
                 }
               }
             }
@@ -1224,6 +1300,16 @@
         }
       }
     },
+    "3 months" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3 Monate"
+          }
+        }
+      }
+    },
     "3 routines · train 3–6 days a week" : {
       "localizations" : {
         "de" : {
@@ -1266,6 +1352,16 @@
         }
       }
     },
+    "7 days" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "7 Tage"
+          }
+        }
+      }
+    },
     "7× Mr. Olympia" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -1295,6 +1391,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "25 Weltrekorde im Powerlifting"
+          }
+        }
+      }
+    },
+    "30 days" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "30 Tage"
           }
         }
       }
@@ -1483,8 +1589,27 @@
         }
       }
     },
-    "Add food" : {},
+    "Add food" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Essen hinzufügen"
+          }
+        }
+      }
+    },
     "Add Food" : {},
+    "Add food to %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Essen hinzufügen: %@"
+          }
+        }
+      }
+    },
     "Add measurement" : {
       "localizations" : {
         "de" : {
@@ -1903,6 +2028,16 @@
         }
       }
     },
+    "Avg. per day" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ø pro Tag"
+          }
+        }
+      }
+    },
     "Avg. workout" : {
       "localizations" : {
         "de" : {
@@ -1929,6 +2064,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rücken & Bizeps"
+          }
+        }
+      }
+    },
+    "Back to Today" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zurück zu heute"
           }
         }
       }
@@ -2357,13 +2502,32 @@
         }
       }
     },
-    "Calories" : {},
+    "Calories" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalorien"
+          }
+        }
+      }
+    },
     "Calories (kcal)" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kalorien (kcal)"
+          }
+        }
+      }
+    },
+    "Calories per %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalorien pro %@"
           }
         }
       }
@@ -2390,7 +2554,16 @@
     },
     "Carbohydrates" : {},
     "Carbohydrates (g)" : {},
-    "Carbs" : {},
+    "Carbs" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kohlenhydrate"
+          }
+        }
+      }
+    },
     "Cardio" : {
       "localizations" : {
         "de" : {
@@ -2784,6 +2957,16 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Zeitraum"
+          }
+        }
+      }
+    },
+    "day" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tag"
           }
         }
       }
@@ -3263,7 +3446,16 @@
         }
       }
     },
-    "Fat" : {},
+    "Fat" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fett"
+          }
+        }
+      }
+    },
     "Fat (g)" : {},
     "Favorite exercises" : {
       "localizations" : {
@@ -3648,12 +3840,32 @@
         }
       }
     },
+    "Goal" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ziel"
+          }
+        }
+      }
+    },
     "Goal (e.g. Building strength 💪)" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Ziel (z. B. Kraft aufbauen 💪)"
+          }
+        }
+      }
+    },
+    "Goal %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ziel %lld"
           }
         }
       }
@@ -3731,7 +3943,16 @@
       }
     },
     "grams" : {},
-    "Grams" : {},
+    "Grams" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gramm"
+          }
+        }
+      }
+    },
     "Hamstrings & Glutes" : {
       "localizations" : {
         "de" : {
@@ -4495,6 +4716,16 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Gewicht pro Seite"
+          }
+        }
+      }
+    },
+    "Log food for a few days to see your trends here." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erfasse ein paar Tage lang dein Essen, um hier deine Trends zu sehen."
           }
         }
       }
@@ -5305,7 +5536,16 @@
         }
       }
     },
-    "Nutrition" : {},
+    "Nutrition" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ernährung"
+          }
+        }
+      }
+    },
     "Nutrition for this amount" : {
       "localizations" : {
         "de" : {
@@ -5897,7 +6137,16 @@
         }
       }
     },
-    "Protein" : {},
+    "Protein" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Protein"
+          }
+        }
+      }
+    },
     "Protein (g)" : {},
     "Pull" : {
       "localizations" : {
@@ -5995,6 +6244,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Oberschenkel & Po"
+          }
+        }
+      }
+    },
+    "Range" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeitraum"
           }
         }
       }
@@ -7397,7 +7656,16 @@
         }
       }
     },
-    "Today" : {},
+    "Today" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heute"
+          }
+        }
+      }
+    },
     "Tools" : {
       "localizations" : {
         "de" : {
@@ -7605,6 +7873,16 @@
         }
       }
     },
+    "Trends" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trends"
+          }
+        }
+      }
+    },
     "Triceps" : {
       "localizations" : {
         "de" : {
@@ -7750,16 +8028,16 @@
     },
     "Up next · routine %lld of %lld" : {
       "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Up next · routine %1$lld of %2$lld"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Als Nächstes · Routine %1$lld von %2$lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Up next · routine %1$lld of %2$lld"
           }
         }
       }
@@ -8002,6 +8280,16 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Aufwärmen"
+          }
+        }
+      }
+    },
+    "week" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Woche"
           }
         }
       }
@@ -8327,6 +8615,16 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Jahr"
+          }
+        }
+      }
+    },
+    "Yesterday" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gestern"
           }
         }
       }

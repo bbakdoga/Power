@@ -18,26 +18,35 @@ struct NutritionView: View {
     @State private var showingPhotoReview = false
     @State private var isAnalyzing = false
     @State private var analysisError: String?
+    /// The day shown; new food is logged to it too.
+    @State private var selectedDay = Calendar.current.startOfDay(for: .now)
 
-    private var todayEntries: [NutritionEntry] {
-        entries.filter { Calendar.current.isDateInToday($0.date) }
+    private var dayEntries: [NutritionEntry] {
+        entries.on(selectedDay)
     }
+
+    private var dayTitle: String { NutritionLog.title(for: selectedDay) }
 
     var body: some View {
         NavigationStack {
             List {
                 Section {
+                    NutritionWeekStrip(entries: entries, goal: calorieGoal, selectedDay: $selectedDay)
+                    let totals = NutritionTotals(dayEntries)
                     NutritionSummaryCard(
-                        calories: todayEntries.reduce(0) { $0 + $1.calories },
+                        title: dayTitle,
+                        calories: totals.calories,
                         goal: calorieGoal,
-                        protein: todayEntries.reduce(0) { $0 + $1.proteinGrams },
-                        carbohydrates: todayEntries.reduce(0) { $0 + $1.carbohydrateGrams },
-                        fat: todayEntries.reduce(0) { $0 + $1.fatGrams }
+                        protein: totals.protein,
+                        carbohydrates: totals.carbohydrates,
+                        fat: totals.fat
                     )
                 }
                 .themedRows()
 
-                Section("Add food") {
+                Section(Calendar.current.isDateInToday(selectedDay)
+                        ? String(localized: "Add food")
+                        : String(localized: "Add food to \(dayTitle)")) {
                     Button {
                         showingBarcodeScanner = true
                     } label: {
@@ -68,22 +77,29 @@ struct NutritionView: View {
                 }
                 .themedRows()
 
-                Section("Today") {
-                    if todayEntries.isEmpty {
+                Section(dayTitle) {
+                    if dayEntries.isEmpty {
                         ContentUnavailableView(
                             "No food logged",
                             systemImage: "fork.knife",
                             description: Text("Add a meal manually or estimate it from a photo.")
                         )
                     } else {
-                        ForEach(todayEntries) { entry in
+                        ForEach(dayEntries) { entry in
                             NutritionEntryRow(entry: entry)
                         }
-                        .onDelete(perform: deleteTodayEntries)
+                        .onDelete(perform: deleteDayEntries)
                     }
                 }
                 .themedRows()
+
+                Section {
+                    NutritionTrendsCard(entries: entries, goal: calorieGoal, selectedDay: $selectedDay)
+                }
+                .themedRows()
             }
+            // Food added while a past day is shown is logged to that day.
+            .environment(\.nutritionLogDay, selectedDay)
             .navigationTitle("Nutrition")
             .themedScreen()
             .overlay {
@@ -98,15 +114,19 @@ struct NutritionView: View {
             }
             .sheet(isPresented: $showingManualEntry) {
                 ManualNutritionEntryView()
+                    .environment(\.nutritionLogDay, selectedDay)
             }
             .sheet(isPresented: $showingFoodSearch) {
                 FoodSearchView()
+                    .environment(\.nutritionLogDay, selectedDay)
             }
             .fullScreenCover(item: $packagePhoto) { photo in
                 BarcodeFoodView(packageImage: photo.image)
+                    .environment(\.nutritionLogDay, selectedDay)
             }
             .fullScreenCover(isPresented: $showingBarcodeScanner) {
                 BarcodeFoodView()
+                    .environment(\.nutritionLogDay, selectedDay)
             }
             .fullScreenCover(isPresented: $showingCamera) {
                 CameraPicker(
@@ -124,6 +144,7 @@ struct NutritionView: View {
             .sheet(isPresented: $showingPhotoReview) {
                 if let analyzedImageData {
                     PhotoFoodReviewView(imageData: analyzedImageData, suggestions: suggestions)
+                        .environment(\.nutritionLogDay, selectedDay)
                 }
             }
             .onChange(of: selectedPhoto) { _, item in
@@ -185,14 +206,16 @@ struct NutritionView: View {
 
     @Environment(\.modelContext) private var context
 
-    private func deleteTodayEntries(at offsets: IndexSet) {
+    private func deleteDayEntries(at offsets: IndexSet) {
+        let shown = dayEntries
         for offset in offsets {
-            context.delete(todayEntries[offset])
+            context.delete(shown[offset])
         }
     }
 }
 
 private struct NutritionSummaryCard: View {
+    let title: String
     let calories: Double
     let goal: Int
     let protein: Double
@@ -225,7 +248,7 @@ private struct NutritionSummaryCard: View {
                 .frame(width: 112, height: 112)
 
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("Today")
+                    Text(title)
                         .font(.headline)
                     Text("\(max(goal - Int(calories), 0)) kcal remaining")
                         .font(.subheadline)
@@ -304,6 +327,7 @@ private struct ManualNutritionEntryView: View {
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var context
+    @Environment(\.nutritionLogDay) private var logDay
     @State private var name = ""
     @State private var grams = 100.0
     @State private var calories = 0.0
@@ -358,6 +382,7 @@ private struct ManualNutritionEntryView: View {
 
     private func save() {
         context.insert(NutritionEntry(
+            date: NutritionLog.timestamp(for: logDay),
             name: name.trimmingCharacters(in: .whitespacesAndNewlines),
             grams: grams,
             calories: calories,
@@ -381,6 +406,7 @@ private struct FoodDraft: Identifiable {
 private struct PhotoFoodReviewView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var context
+    @Environment(\.nutritionLogDay) private var logDay
     let imageData: Data
     @State private var drafts: [FoodDraft]
     @State private var showingFoodSearch = false
@@ -479,6 +505,7 @@ private struct PhotoFoodReviewView: View {
         for draft in drafts where draft.isSelected && draft.grams > 0 {
             let values = draft.food.nutrition(for: draft.grams)
             context.insert(NutritionEntry(
+                date: NutritionLog.timestamp(for: logDay),
                 name: draft.food.name,
                 grams: draft.grams,
                 calories: values.calories,

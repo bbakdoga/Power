@@ -130,6 +130,7 @@ private struct RemoteFoodRow: View {
 private struct RemoteFoodEntryView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var context
+    @Environment(\.nutritionLogDay) private var logDay
     let food: RemoteFood
     let didSave: () -> Void
     @State private var grams: Double
@@ -200,6 +201,7 @@ private struct RemoteFoodEntryView: View {
 
     private func save() {
         context.insert(NutritionEntry(
+            date: NutritionLog.timestamp(for: logDay),
             name: food.name,
             grams: grams,
             calories: nutrition.calories,

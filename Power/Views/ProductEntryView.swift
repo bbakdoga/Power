@@ -5,6 +5,7 @@ import SwiftUI
 @MainActor
 struct ProductEntryView: View {
     @Environment(\.modelContext) private var context
+    @Environment(\.nutritionLogDay) private var logDay
     let product: ProductInfo
     let isOfflineCopy: Bool
     let onLogged: () -> Void
@@ -127,6 +128,7 @@ struct ProductEntryView: View {
 
     private func log() {
         context.insert(NutritionEntry(
+            date: NutritionLog.timestamp(for: logDay),
             name: product.displayName,
             grams: amount,
             calories: nutrition.calories,

@@ -51,6 +51,7 @@
 		B2ACEBD630B0A297000D3112 /* ImportWorkoutsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2ACEBD530B0A297000D3112 /* ImportWorkoutsView.swift */; };
 		B2ACEBD830B0B537000D3112 /* NutritionModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2ACEBD730B0B537000D3112 /* NutritionModels.swift */; };
 		B2ACEBDA30B0B584000D3112 /* NutritionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2ACEBD930B0B584000D3112 /* NutritionView.swift */; };
+		667D8A03A3B1FAEF00B0DB23 /* NutritionHistoryViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 014DD1A1667D8A03A3B1FAEF /* NutritionHistoryViews.swift */; };
 		B2ACEBDC30B0B865000D3112 /* NutritionAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2ACEBDB30B0B865000D3112 /* NutritionAPI.swift */; };
 		B2ACEBDE30B0B885000D3112 /* FoodSearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2ACEBDD30B0B885000D3112 /* FoodSearchView.swift */; };
 		B2ACEBE030B0C41B000D3112 /* Food101Classifier.mlpackage in Sources */ = {isa = PBXBuildFile; fileRef = B2ACEBDF30B0C41B000D3112 /* Food101Classifier.mlpackage */; };
@@ -140,6 +141,7 @@
 		B2ACEBD530B0A297000D3112 /* ImportWorkoutsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportWorkoutsView.swift; sourceTree = "<group>"; };
 		B2ACEBD730B0B537000D3112 /* NutritionModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NutritionModels.swift; sourceTree = "<group>"; };
 		B2ACEBD930B0B584000D3112 /* NutritionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NutritionView.swift; sourceTree = "<group>"; };
+		014DD1A1667D8A03A3B1FAEF /* NutritionHistoryViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NutritionHistoryViews.swift; sourceTree = "<group>"; };
 		B2ACEBDB30B0B865000D3112 /* NutritionAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NutritionAPI.swift; sourceTree = "<group>"; };
 		B2ACEBDD30B0B885000D3112 /* FoodSearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoodSearchView.swift; sourceTree = "<group>"; };
 		B2ACEBDF30B0C41B000D3112 /* Food101Classifier.mlpackage */ = {isa = PBXFileReference; lastKnownFileType = folder.mlpackage; path = Food101Classifier.mlpackage; sourceTree = "<group>"; };
@@ -281,6 +283,7 @@
 				B2BC8B6430AF8D3100C69B70 /* OnboardingView.swift */,
 				B2ACEBD530B0A297000D3112 /* ImportWorkoutsView.swift */,
 				B2ACEBD930B0B584000D3112 /* NutritionView.swift */,
+				014DD1A1667D8A03A3B1FAEF /* NutritionHistoryViews.swift */,
 				B2ACEBDD30B0B885000D3112 /* FoodSearchView.swift */,
 				31FEA094DCE54BC71EBB891B /* ProductEntryView.swift */,
 				B4B412C8F57289404F6E2110 /* BarcodeFoodView.swift */,
@@ -423,6 +426,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				B2ACEBDA30B0B584000D3112 /* NutritionView.swift in Sources */,
+				667D8A03A3B1FAEF00B0DB23 /* NutritionHistoryViews.swift in Sources */,
 				C27DF1FEA73849D78DA4C703 /* ActiveWorkoutView.swift in Sources */,
 				B22D35D030A78D4C001E9E97 /* ProfileView.swift in Sources */,
 				B2ACEBDC30B0B865000D3112 /* NutritionAPI.swift in Sources */,
