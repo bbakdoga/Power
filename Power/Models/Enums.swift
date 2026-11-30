@@ -198,7 +198,7 @@ enum SetType: String, CaseIterable, Identifiable, Codable {
 }
 
 enum BodyMeasurementKind: String, CaseIterable, Identifiable, Codable {
-    case bodyweight, bodyFat, chest, waist, hips, arm, thigh
+    case bodyweight, bodyFat, neck, chest, waist, hips, arm, thigh
 
     var id: String { rawValue }
 
@@ -206,6 +206,7 @@ enum BodyMeasurementKind: String, CaseIterable, Identifiable, Codable {
         switch self {
         case .bodyweight: "Bodyweight"
         case .bodyFat: "Body Fat"
+        case .neck: "Neck"
         case .chest: "Chest"
         case .waist: "Waist"
         case .hips: "Hips"
@@ -219,6 +220,7 @@ enum BodyMeasurementKind: String, CaseIterable, Identifiable, Codable {
             switch self {
             case .bodyweight: return "Bodyweight"
             case .bodyFat: return "Body Fat"
+            case .neck: return "Neck"
             case .chest: return "Chest"
             case .waist: return "Waist"
             case .hips: return "Hips"
@@ -230,6 +232,7 @@ enum BodyMeasurementKind: String, CaseIterable, Identifiable, Codable {
         switch self {
         case .bodyweight: return String(localized: "Bodyweight", locale: language.locale)
         case .bodyFat: return String(localized: "Body Fat", locale: language.locale)
+        case .neck: return String(localized: "Neck", locale: language.locale)
         case .chest: return String(localized: "Chest", locale: language.locale)
         case .waist: return String(localized: "Waist", locale: language.locale)
         case .hips: return String(localized: "Hips", locale: language.locale)

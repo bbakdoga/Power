@@ -303,3 +303,98 @@ struct CalorieCheckIn: Equatable {
         return points.map { ($0.0 - meanX) * ($0.1 - meanY) }.reduce(0, +) / spread
     }
 }
+
+// MARK: - Body fat estimate
+
+/// Estimates body fat from what Power knows, using the most accurate method the data
+/// allows: tape measurements first, then height and weight alone.
+enum BodyFatEstimator {
+    enum Method {
+        /// US Navy formula: height, waist and neck (and hips for women). About ±3–4%.
+        case navy
+        /// Relative fat mass: height and waist. Better than BMI, a bit less exact than Navy.
+        case waistToHeight
+        /// From BMI, age and sex. Rough: muscular people come out too high.
+        case bmi
+
+        var title: String {
+            switch self {
+            case .navy: return String(localized: "US Navy formula (waist and neck)")
+            case .waistToHeight: return String(localized: "Waist-to-height formula")
+            case .bmi: return String(localized: "From BMI (rough)")
+            }
+        }
+
+        /// Tape-measure methods are good enough to use for calorie calculation. The BMI
+        /// method is built from the same height and weight, so it adds nothing there.
+        var isGoodForCalculation: Bool { self != .bmi }
+    }
+
+    struct Estimate: Equatable {
+        let percent: Double
+        let method: Method
+    }
+
+    /// Latest tape measurements in centimetres, if taken in the last 90 days.
+    struct TapeMeasurements {
+        var waist: Double?
+        var neck: Double?
+        var hips: Double?
+
+        init(_ measurements: [BodyMeasurement], now: Date = .now) {
+            let cutoff = now.addingTimeInterval(-90 * 86_400)
+            func latest(_ kind: BodyMeasurementKind) -> Double? {
+                measurements.filter { $0.kind == kind && $0.date >= cutoff }.max { $0.date < $1.date }?.value
+            }
+            waist = latest(.waist)
+            neck = latest(.neck)
+            hips = latest(.hips)
+        }
+
+        init(waist: Double? = nil, neck: Double? = nil, hips: Double? = nil) {
+            self.waist = waist
+            self.neck = neck
+            self.hips = hips
+        }
+    }
+
+    static func estimate(_ profile: NutritionProfile, tape: TapeMeasurements) -> Estimate? {
+        let height = profile.heightCm
+        guard height > 100 else { return nil }
+        let isMale = profile.sex == .male
+
+        // Each method returns nil when it lacks data or the numbers don't make sense, and
+        // the next, rougher method is tried.
+        if let percent = navy(tape, height: height, isMale: isMale), let result = clamped(percent, .navy) {
+            return result
+        }
+
+        // Relative fat mass (Woolcott & Bergman, 2018).
+        if let waist = tape.waist, waist > 40 {
+            let percent = (isMale ? 64 : 76) - 20 * (height / waist)
+            if let result = clamped(percent, .waistToHeight) { return result }
+        }
+
+        // Deurenberg, from BMI.
+        let bmi = profile.weightKg / pow(height / 100, 2)
+        let percent = 1.20 * bmi + 0.23 * Double(profile.age) - 10.8 * (isMale ? 1 : 0) - 5.4
+        return clamped(percent, .bmi)
+    }
+
+    /// US Navy formula (Hodgdon & Beckett) in centimetres. Women need hips as well.
+    private static func navy(_ tape: TapeMeasurements, height: Double, isMale: Bool) -> Double? {
+        guard let waist = tape.waist, let neck = tape.neck else { return nil }
+        if isMale {
+            guard waist > neck else { return nil }
+            return 495 / (1.0324 - 0.19077 * log10(waist - neck) + 0.15456 * log10(height)) - 450
+        }
+        guard let hips = tape.hips, waist + hips > neck else { return nil }
+        return 495 / (1.29579 - 0.35004 * log10(waist + hips - neck) + 0.22100 * log10(height)) - 450
+    }
+
+    /// Rounded to half a percent; nil for results no human body has (bad measurements).
+    private static func clamped(_ percent: Double, _ method: Method) -> Estimate? {
+        guard percent.isFinite, (3...60).contains(percent) else { return nil }
+        return Estimate(percent: (percent * 2).rounded() / 2, method: method)
+    }
+}

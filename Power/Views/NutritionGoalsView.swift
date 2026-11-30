@@ -86,7 +86,49 @@ struct NutritionGoalsView: View {
                     .keyboardType(.decimalPad)
                     .multilineTextAlignment(.trailing)
             }
+            if let estimate {
+                bodyFatEstimateRow(estimate)
+            }
         }
+    }
+
+    /// Body fat estimated from height, weight and any recent tape measurements.
+    private var estimate: BodyFatEstimator.Estimate? {
+        BodyFatEstimator.estimate(profile, tape: BodyFatEstimator.TapeMeasurements(measurements))
+    }
+
+    private func bodyFatEstimateRow(_ estimate: BodyFatEstimator.Estimate) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack {
+                Label("Estimated body fat", systemImage: "wand.and.stars")
+                Spacer()
+                Text("\(estimate.percent.formatted(.number.precision(.fractionLength(0...1))))%")
+                    .font(.headline)
+                    .monospacedDigit()
+            }
+            Text(estimate.method.title)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+            // Only tape-measure estimates improve the calorie calculation.
+            if estimate.method.isGoodForCalculation, profile.bodyFatPercent != estimate.percent {
+                Button("Use Estimate") {
+                    withAnimation { profile.bodyFatPercent = estimate.percent }
+                }
+                .buttonStyle(.bordered)
+                .tint(theme.accent)
+            }
+            if estimate.method != .navy {
+                NavigationLink {
+                    BodyMeasurementsView()
+                } label: {
+                    Text(profile.sex == .female
+                         ? "For a better estimate, add your waist, neck and hips in Body measurements."
+                         : "For a better estimate, add your waist and neck in Body measurements.")
+                        .font(.caption)
+                }
+            }
+        }
+        .padding(.vertical, 2)
     }
 
     private var activitySection: some View {

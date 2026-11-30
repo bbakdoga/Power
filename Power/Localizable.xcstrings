@@ -310,6 +310,7 @@
         }
       }
     },
+    "%@%%" : {},
     "%lld" : {
       "localizations" : {
         "de" : {
@@ -3542,6 +3543,16 @@
         }
       }
     },
+    "Estimated body fat" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geschätzter Körperfettanteil"
+          }
+        }
+      }
+    },
     "Estimated nutrition" : {},
     "Estimated portion" : {},
     "Evening Workout" : {
@@ -3902,6 +3913,26 @@
     },
     "Food Search" : {},
     "Food suggestions" : {},
+    "For a better estimate, add your waist and neck in Body measurements." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für eine genauere Schätzung trage Taille und Hals unter Körpermaße ein."
+          }
+        }
+      }
+    },
+    "For a better estimate, add your waist, neck and hips in Body measurements." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für eine genauere Schätzung trage Taille, Hals und Hüfte unter Körpermaße ein."
+          }
+        }
+      }
+    },
     "Format" : {
       "localizations" : {
         "de" : {
@@ -3951,6 +3982,16 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Häufigkeit"
+          }
+        }
+      }
+    },
+    "From BMI (rough)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus dem BMI (grob)"
           }
         }
       }
@@ -5535,6 +5576,16 @@
         }
       }
     },
+    "Neck" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hals"
+          }
+        }
+      }
+    },
     "Never" : {
       "localizations" : {
         "de" : {
@@ -6136,48 +6187,48 @@
     },
     "Over %lld logged days you ate about %lld kcal a day and gained %@ a week, so you burn about %lld kcal a day." : {
       "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Over %1$lld logged days you ate about %2$lld kcal a day and gained %3$@ a week, so you burn about %4$lld kcal a day."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "In %1$lld erfassten Tagen hast du etwa %2$lld kcal pro Tag gegessen und %3$@ pro Woche zugenommen. Du verbrennst also etwa %4$lld kcal pro Tag."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Over %1$lld logged days you ate about %2$lld kcal a day and gained %3$@ a week, so you burn about %4$lld kcal a day."
           }
         }
       }
     },
     "Over %lld logged days you ate about %lld kcal a day and lost %@ a week, so you burn about %lld kcal a day." : {
       "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Over %1$lld logged days you ate about %2$lld kcal a day and lost %3$@ a week, so you burn about %4$lld kcal a day."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "In %1$lld erfassten Tagen hast du etwa %2$lld kcal pro Tag gegessen und %3$@ pro Woche abgenommen. Du verbrennst also etwa %4$lld kcal pro Tag."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Over %1$lld logged days you ate about %2$lld kcal a day and lost %3$@ a week, so you burn about %4$lld kcal a day."
           }
         }
       }
     },
     "Over %lld logged days you ate about %lld kcal a day and your weight stayed steady, so you burn about %lld kcal a day." : {
       "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Over %1$lld logged days you ate about %2$lld kcal a day and your weight stayed steady, so you burn about %3$lld kcal a day."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "In %1$lld erfassten Tagen hast du etwa %2$lld kcal pro Tag gegessen und dein Gewicht blieb stabil. Du verbrennst also etwa %3$lld kcal pro Tag."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Over %1$lld logged days you ate about %2$lld kcal a day and your weight stayed steady, so you burn about %3$lld kcal a day."
           }
         }
       }
@@ -8702,12 +8753,32 @@
         }
       }
     },
+    "US Navy formula (waist and neck)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "US-Navy-Formel (Taille und Hals)"
+          }
+        }
+      }
+    },
     "Use" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Übernehmen"
+          }
+        }
+      }
+    },
+    "Use Estimate" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schätzung übernehmen"
           }
         }
       }
@@ -8850,6 +8921,16 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Taille"
+          }
+        }
+      }
+    },
+    "Waist-to-height formula" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taille-zu-Größe-Formel"
           }
         }
       }
@@ -9220,16 +9301,16 @@
     },
     "You burn about %lld kcal at rest and %lld kcal on a normal day." : {
       "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "You burn about %1$lld kcal at rest and %2$lld kcal on a normal day."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Du verbrennst etwa %1$lld kcal in Ruhe und %2$lld kcal an einem normalen Tag."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "You burn about %1$lld kcal at rest and %2$lld kcal on a normal day."
           }
         }
       }
