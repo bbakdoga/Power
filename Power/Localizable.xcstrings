@@ -11,7 +11,6 @@
         }
       }
     },
-    "%" : {},
     "%@ – Power" : {
       "localizations" : {
         "de" : {
@@ -4380,6 +4379,7 @@
       }
     },
     "Height (cm)" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -7952,6 +7952,16 @@
         }
       }
     },
+    "Tap a number to change it. Protein, carbs and fat add up to %lld kcal." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tippe auf eine Zahl, um sie zu ändern. Protein, Kohlenhydrate und Fett ergeben zusammen %lld kcal."
+          }
+        }
+      }
+    },
     "Tap Edit to add your name" : {
       "localizations" : {
         "de" : {
@@ -9016,6 +9026,7 @@
       }
     },
     "Weight (%@)" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {

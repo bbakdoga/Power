@@ -14,6 +14,12 @@ struct NutritionGoalsView: View {
     @State private var readingHealth = false
     /// Hand-entered goals, used instead of the calculated ones while "Set my own" is on.
     @State private var useCustom = false
+    /// The number field being typed in, so it can be highlighted and the keyboard closed.
+    @FocusState private var focusedField: Field?
+
+    private enum Field: Hashable {
+        case height, weight, bodyFat, calories, protein, carbohydrates, fat
+    }
     @State private var custom = NutritionTargets(calories: 2000, protein: 150, carbohydrates: 200, fat: 65)
 
     private var calculated: NutritionTargets { NutritionCalculator.targets(profile) }
@@ -49,6 +55,12 @@ struct NutritionGoalsView: View {
             ToolbarItem(placement: .confirmationAction) {
                 Button("Save") { save() }
             }
+            // The number keyboard has no return key, so add a way to close it.
+            ToolbarItemGroup(placement: .keyboard) {
+                Spacer()
+                Button("Done") { focusedField = nil }
+                    .fontWeight(.semibold)
+            }
         }
         .onAppear(perform: loadDefaults)
     }
@@ -80,11 +92,9 @@ struct NutritionGoalsView: View {
                 LabeledContent("Age", value: "\(profile.age)")
             }
             heightRow
-            numberRow(String(localized: "Weight (\(unit.rawValue))"), value: weightBinding)
-            LabeledContent("Body fat (optional)") {
-                TextField("%", value: $profile.bodyFatPercent, format: .number.precision(.fractionLength(0...1)))
-                    .keyboardType(.decimalPad)
-                    .multilineTextAlignment(.trailing)
+            numberRow(String(localized: "Weight"), value: weightBinding, unit: unit.rawValue, field: .weight)
+            numberRow(String(localized: "Body fat (optional)"), unit: "%", field: .bodyFat) {
+                TextField("–", value: $profile.bodyFatPercent, format: .number.precision(.fractionLength(0...1)))
             }
             if let estimate {
                 bodyFatEstimateRow(estimate)
@@ -176,16 +186,31 @@ struct NutritionGoalsView: View {
         Section {
             Toggle("Set my own goals", isOn: $useCustom.animation())
                 .onChange(of: useCustom) { _, isOn in
-                    // Start from the calculated numbers so only what's different needs typing.
-                    if isOn { custom = calculated }
+                    guard isOn else { return }
+                    // Start from the calculated numbers so only what's different needs typing,
+                    // and open the calories field once its row has appeared.
+                    custom = calculated
+                    Task {
+                        try? await Task.sleep(for: .milliseconds(350))
+                        focusedField = .calories
+                    }
                 }
             if useCustom {
-                numberRow(String(localized: "Calories (kcal)"), value: intBinding(\.calories))
-                numberRow(String(localized: "Protein (g)"), value: intBinding(\.protein))
-                numberRow(String(localized: "Carbohydrates (g)"), value: intBinding(\.carbohydrates))
-                numberRow(String(localized: "Fat (g)"), value: intBinding(\.fat))
+                numberRow(String(localized: "Calories"), value: intBinding(\.calories), unit: "kcal", field: .calories)
+                numberRow(String(localized: "Protein"), value: intBinding(\.protein), unit: "g", field: .protein)
+                numberRow(String(localized: "Carbohydrates"), value: intBinding(\.carbohydrates), unit: "g", field: .carbohydrates)
+                numberRow(String(localized: "Fat"), value: intBinding(\.fat), unit: "g", field: .fat)
+            }
+        } footer: {
+            if useCustom {
+                Text("Tap a number to change it. Protein, carbs and fat add up to \(macroCalories) kcal.")
             }
         }
+    }
+
+    /// Calories from the hand-entered macros: 4 kcal per gram of protein and carbs, 9 per gram of fat.
+    private var macroCalories: Int {
+        custom.protein * 4 + custom.carbohydrates * 4 + custom.fat * 9
     }
 
     // MARK: Rows
@@ -201,7 +226,7 @@ struct NutritionGoalsView: View {
                 LabeledContent("Height", value: "\(totalInches / 12)′ \(totalInches % 12)″")
             }
         } else {
-            numberRow(String(localized: "Height (cm)"), value: $profile.heightCm)
+            numberRow(String(localized: "Height"), value: $profile.heightCm, unit: "cm", field: .height)
         }
     }
 
@@ -217,12 +242,37 @@ struct NutritionGoalsView: View {
         Binding { Double(custom[keyPath: keyPath]) } set: { custom[keyPath: keyPath] = max(Int($0), 0) }
     }
 
-    private func numberRow(_ title: String, value: Binding<Double>) -> some View {
-        LabeledContent(title) {
+    private func numberRow(_ title: String, value: Binding<Double>, unit: String, field: Field) -> some View {
+        numberRow(title, unit: unit, field: field) {
             TextField("0", value: value, format: .number.precision(.fractionLength(0...1)))
-                .keyboardType(.decimalPad)
-                .multilineTextAlignment(.trailing)
         }
+    }
+
+    /// A row with an obviously editable number: a filled box (outlined while typing)
+    /// with the unit next to it. Tapping anywhere on the row starts typing.
+    private func numberRow<Input: View>(_ title: String, unit: String, field: Field,
+                                        @ViewBuilder input: () -> Input) -> some View {
+        LabeledContent(title) {
+            HStack(spacing: 6) {
+                input()
+                    .keyboardType(.decimalPad)
+                    .multilineTextAlignment(.trailing)
+                    .focused($focusedField, equals: field)
+                    .frame(width: 72)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 6)
+                    .background(RoundedRectangle(cornerRadius: 8).fill(Color(.tertiarySystemFill)))
+                    .overlay {
+                        RoundedRectangle(cornerRadius: 8)
+                            .strokeBorder(focusedField == field ? theme.accent : .clear, lineWidth: 1.5)
+                    }
+                Text(unit)
+                    .foregroundStyle(.secondary)
+                    .frame(minWidth: 30, alignment: .leading)
+            }
+        }
+        .contentShape(Rectangle())
+        .onTapGesture { focusedField = field }
     }
 
     /// E.g. "About 0.5 kg less per week." in the person's weight unit.
