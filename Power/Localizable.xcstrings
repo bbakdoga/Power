@@ -11,6 +11,7 @@
         }
       }
     },
+    "%" : {},
     "%@ – Power" : {
       "localizations" : {
         "de" : {
@@ -194,7 +195,16 @@
         }
       }
     },
-    "%@ kcal" : {},
+    "%@ kcal" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ kcal"
+          }
+        }
+      }
+    },
     "%@ kcal · P %@ · C %@ · F %@" : {
       "localizations" : {
         "en" : {
@@ -406,6 +416,17 @@
         }
       }
     },
+    "%lld g" : {},
+    "%lld kcal" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld kcal"
+          }
+        }
+      }
+    },
     "%lld kcal / 100 %@" : {
       "localizations" : {
         "de" : {
@@ -418,6 +439,26 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$lld kcal / 100 %2$@"
+          }
+        }
+      }
+    },
+    "%lld kcal less to lose fat." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld kcal weniger, um Fett zu verlieren."
+          }
+        }
+      }
+    },
+    "%lld kcal more to build muscle." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld kcal mehr, um Muskeln aufzubauen."
           }
         }
       }
@@ -1456,11 +1497,31 @@
         }
       }
     },
+    "About %@ less per week. Slower keeps more muscle and energy for training." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Etwa %@ weniger pro Woche. Langsamer erhält mehr Muskeln und Energie fürs Training."
+          }
+        }
+      }
+    },
+    "About %@ more per week. A small surplus builds muscle with little extra fat." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Etwa %@ mehr pro Woche. Ein kleiner Überschuss baut Muskeln mit wenig zusätzlichem Fett auf."
+          }
+        }
+      }
+    },
     "About you" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "Über dich"
           }
         }
@@ -1472,6 +1533,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bauch & Rumpf"
+          }
+        }
+      }
+    },
+    "Activity outside the gym" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktivität außerhalb des Trainings"
           }
         }
       }
@@ -1737,6 +1808,16 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Nachmittags-Workout"
+          }
+        }
+      }
+    },
+    "Age" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alter"
           }
         }
       }
@@ -2331,6 +2412,16 @@
         }
       }
     },
+    "Body fat (optional)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Körperfett (optional)"
+          }
+        }
+      }
+    },
     "Body measurements" : {
       "localizations" : {
         "de" : {
@@ -2522,6 +2613,16 @@
         }
       }
     },
+    "Calories and macros calculated from your body, activity and goal." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalorien und Makros, berechnet aus deinem Körper, deiner Aktivität und deinem Ziel."
+          }
+        }
+      }
+    },
     "Calories per %@" : {
       "localizations" : {
         "de" : {
@@ -2552,7 +2653,16 @@
         }
       }
     },
-    "Carbohydrates" : {},
+    "Carbohydrates" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kohlenhydrate"
+          }
+        }
+      }
+    },
     "Carbohydrates (g)" : {
       "localizations" : {
         "de" : {
@@ -2838,6 +2948,16 @@
         }
       }
     },
+    "Construction, warehouse, hard manual work" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bau, Lager, schwere körperliche Arbeit"
+          }
+        }
+      }
+    },
     "Continue" : {
       "localizations" : {
         "de" : {
@@ -2916,6 +3036,16 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "D"
+          }
+        }
+      }
+    },
+    "Daily activity" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tägliche Aktivität"
           }
         }
       }
@@ -3090,6 +3220,16 @@
         }
       }
     },
+    "Desk job, few steps" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bürojob, wenige Schritte"
+          }
+        }
+      }
+    },
     "Deutsch" : {
       "localizations" : {
         "de" : {
@@ -3236,6 +3376,16 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "e1RM %@"
+          }
+        }
+      }
+    },
+    "Eat about what you burn to keep your weight steady." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iss etwa so viel, wie du verbrennst, um dein Gewicht zu halten."
           }
         }
       }
@@ -3495,6 +3645,16 @@
         }
       }
     },
+    "Fast" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schnell"
+          }
+        }
+      }
+    },
     "Fast set logging with rest timer" : {
       "localizations" : {
         "de" : {
@@ -3535,12 +3695,32 @@
         }
       }
     },
+    "Female" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weiblich"
+          }
+        }
+      }
+    },
     "File" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Datei"
+          }
+        }
+      }
+    },
+    "Fill in from Apple Health" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus Apple Health übernehmen"
           }
         }
       }
@@ -3856,6 +4036,16 @@
         }
       }
     },
+    "Get your personal goals" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hol dir deine persönlichen Ziele"
+          }
+        }
+      }
+    },
     "Glute- and leg-focused gym split" : {
       "localizations" : {
         "de" : {
@@ -3956,6 +4146,16 @@
         }
       }
     },
+    "Goal check-in" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ziel-Check"
+          }
+        }
+      }
+    },
     "Goal reached! 🎉" : {
       "localizations" : {
         "de" : {
@@ -4028,7 +4228,16 @@
         }
       }
     },
-    "grams" : {},
+    "grams" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gramm"
+          }
+        }
+      }
+    },
     "Grams" : {
       "localizations" : {
         "de" : {
@@ -4115,6 +4324,26 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Schwere Grundübungen mit wenigen Wiederholungen. Erhöhe das Gewicht, sobald du alle Wiederholungen schaffst."
+          }
+        }
+      }
+    },
+    "Height" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Größe"
+          }
+        }
+      }
+    },
+    "Height (cm)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Größe (cm)"
           }
         }
       }
@@ -4617,8 +4846,27 @@
         }
       }
     },
-    "kcal" : {},
+    "kcal" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "kcal"
+          }
+        }
+      }
+    },
     "kcal / 100 g" : {},
+    "kcal per day" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "kcal pro Tag"
+          }
+        }
+      }
+    },
     "Keep training" : {
       "localizations" : {
         "de" : {
@@ -4997,6 +5245,16 @@
         }
       }
     },
+    "Maintain weight" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gewicht halten"
+          }
+        }
+      }
+    },
     "Make main" : {
       "localizations" : {
         "de" : {
@@ -5023,6 +5281,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Als Hauptprogramm festlegen"
+          }
+        }
+      }
+    },
+    "Male" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Männlich"
           }
         }
       }
@@ -5093,6 +5361,16 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Messung"
+          }
+        }
+      }
+    },
+    "Medium" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mittel"
           }
         }
       }
@@ -5183,6 +5461,16 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Meiste Wdh. in einem Satz"
+          }
+        }
+      }
+    },
+    "Mostly sitting" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meist sitzend"
           }
         }
       }
@@ -5572,6 +5860,16 @@
         }
       }
     },
+    "Not Now" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht jetzt"
+          }
+        }
+      }
+    },
     "Not trained this week" : {
       "localizations" : {
         "de" : {
@@ -5642,6 +5940,26 @@
         }
       }
     },
+    "Nutrition goals" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ernährungsziele"
+          }
+        }
+      }
+    },
+    "Nutrition Goals" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ernährungsziele"
+          }
+        }
+      }
+    },
     "Nutrition Table" : {
       "localizations" : {
         "de" : {
@@ -5669,6 +5987,16 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Ozean"
+          }
+        }
+      }
+    },
+    "of %lld g" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "von %lld g"
           }
         }
       }
@@ -5709,6 +6037,16 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "An"
+          }
+        }
+      }
+    },
+    "On my feet a lot" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viel auf den Beinen"
           }
         }
       }
@@ -5796,6 +6134,54 @@
         }
       }
     },
+    "Over %lld logged days you ate about %lld kcal a day and gained %@ a week, so you burn about %lld kcal a day." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Over %1$lld logged days you ate about %2$lld kcal a day and gained %3$@ a week, so you burn about %4$lld kcal a day."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In %1$lld erfassten Tagen hast du etwa %2$lld kcal pro Tag gegessen und %3$@ pro Woche zugenommen. Du verbrennst also etwa %4$lld kcal pro Tag."
+          }
+        }
+      }
+    },
+    "Over %lld logged days you ate about %lld kcal a day and lost %@ a week, so you burn about %lld kcal a day." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Over %1$lld logged days you ate about %2$lld kcal a day and lost %3$@ a week, so you burn about %4$lld kcal a day."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In %1$lld erfassten Tagen hast du etwa %2$lld kcal pro Tag gegessen und %3$@ pro Woche abgenommen. Du verbrennst also etwa %4$lld kcal pro Tag."
+          }
+        }
+      }
+    },
+    "Over %lld logged days you ate about %lld kcal a day and your weight stayed steady, so you burn about %lld kcal a day." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Over %1$lld logged days you ate about %2$lld kcal a day and your weight stayed steady, so you burn about %3$lld kcal a day."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In %1$lld erfassten Tagen hast du etwa %2$lld kcal pro Tag gegessen und dein Gewicht blieb stabil. Du verbrennst also etwa %3$lld kcal pro Tag."
+          }
+        }
+      }
+    },
     "Over 70 powerlifting world records" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -5811,8 +6197,8 @@
       "localizations" : {
         "de" : {
           "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Pace"
+            "state" : "translated",
+            "value" : "Tempo"
           }
         }
       }
@@ -5935,6 +6321,16 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Verpackung vorne fotografieren"
+          }
+        }
+      }
+    },
+    "Physical job" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Körperliche Arbeit"
           }
         }
       }
@@ -6932,12 +7328,32 @@
         }
       }
     },
+    "Set my own goals" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eigene Ziele festlegen"
+          }
+        }
+      }
+    },
     "Set type" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Satztyp"
+          }
+        }
+      }
+    },
+    "Set Up" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einrichten"
           }
         }
       }
@@ -6958,6 +7374,16 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Einstellungen"
+          }
+        }
+      }
+    },
+    "Sex" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geschlecht"
           }
         }
       }
@@ -7127,6 +7553,16 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Pause überspringen"
+          }
+        }
+      }
+    },
+    "Slow" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Langsam"
           }
         }
       }
@@ -7485,6 +7921,16 @@
         }
       }
     },
+    "Teacher, retail, lots of walking" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lehrkraft, Einzelhandel, viel Gehen"
+          }
+        }
+      }
+    },
     "Text is recognized on your iPhone. The photo is not uploaded." : {
       "localizations" : {
         "de" : {
@@ -7575,6 +8021,16 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Design"
+          }
+        }
+      }
+    },
+    "These goals are estimates from standard formulas. Log your food and weigh yourself a few times a week: after 2–3 weeks Power compares both and suggests a corrected goal." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Ziele sind Schätzungen nach Standardformeln. Erfasse dein Essen und wiege dich ein paar Mal pro Woche: Nach 2–3 Wochen vergleicht Power beides und schlägt ein angepasstes Ziel vor."
           }
         }
       }
@@ -8256,6 +8712,16 @@
         }
       }
     },
+    "Use New Goal" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neues Ziel übernehmen"
+          }
+        }
+      }
+    },
     "Use this to fix units or typos in an earlier import. Those workouts are deleted and imported again with the settings below." : {
       "localizations" : {
         "de" : {
@@ -8464,6 +8930,16 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Gewicht"
+          }
+        }
+      }
+    },
+    "Weight (%@)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gewicht (%@)"
           }
         }
       }
@@ -8682,11 +9158,10 @@
       }
     },
     "Workouts per week" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "Workouts pro Woche"
           }
         }
@@ -8743,6 +9218,22 @@
         }
       }
     },
+    "You burn about %lld kcal at rest and %lld kcal on a normal day." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "You burn about %1$lld kcal at rest and %2$lld kcal on a normal day."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du verbrennst etwa %1$lld kcal in Ruhe und %2$lld kcal an einem normalen Tag."
+          }
+        }
+      }
+    },
     "You can change all of this later in Profile and Settings." : {
       "localizations" : {
         "de" : {
@@ -8763,6 +9254,16 @@
         }
       }
     },
+    "You're under 18. Your body is still growing, so talk to a doctor or dietitian before eating less than you burn." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du bist unter 18. Dein Körper wächst noch, also sprich mit einer Ärztin, einem Arzt oder einer Ernährungsberatung, bevor du weniger isst, als du verbrennst."
+          }
+        }
+      }
+    },
     "Your most-done exercises will show up here." : {
       "localizations" : {
         "de" : {
@@ -8779,6 +9280,16 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Dein Name"
+          }
+        }
+      }
+    },
+    "Your own goals." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine eigenen Ziele."
           }
         }
       }
@@ -8827,6 +9338,16 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Dein Profil"
+          }
+        }
+      }
+    },
+    "Your weight is already below the healthy range for your height. Losing more isn't recommended; talk to a doctor." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Gewicht liegt bereits unter dem gesunden Bereich für deine Größe. Weiter abzunehmen wird nicht empfohlen; sprich mit einer Ärztin oder einem Arzt."
           }
         }
       }

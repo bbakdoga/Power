@@ -15,6 +15,13 @@ struct ProfileView: View {
     @AppStorage(Profile.weeklyGoalKey) private var weeklyGoal = 3
     @AppStorage(Profile.bigLiftsKey) private var bigLiftNames = Profile.defaultBigLifts.joined(separator: "|")
     @AppStorage(Profile.photoVersionKey) private var photoVersion = 0
+    @AppStorage(NutritionTargets.Keys.calories) private var calorieGoal = 2_000
+    @AppStorage(NutritionTargets.Keys.protein) private var proteinGoal = 0
+
+    /// "2,800 kcal" once goals are set up, otherwise "Set Up".
+    private var calorieGoalText: String {
+        proteinGoal > 0 ? String(localized: "\(calorieGoal) kcal") : String(localized: "Set Up")
+    }
     @State private var photo: UIImage?
     @State private var range: StatsRange = .month
     @State private var editing = false
@@ -114,6 +121,15 @@ struct ProfileView: View {
                             Text(latestWeight.map { BodyMeasurementKind.bodyweight.format($0.value, unit: unit) } ?? "Add")
                         } label: {
                             Label("Body measurements", systemImage: "figure")
+                        }
+                    }
+                    NavigationLink {
+                        NutritionGoalsView()
+                    } label: {
+                        LabeledContent {
+                            Text(calorieGoalText)
+                        } label: {
+                            Label("Nutrition goals", systemImage: "target")
                         }
                     }
                 }

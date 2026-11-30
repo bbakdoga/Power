@@ -5,7 +5,14 @@ import UIKit
 
 struct NutritionView: View {
     @Query(sort: \NutritionEntry.date, order: .reverse) private var entries: [NutritionEntry]
-    @AppStorage("dailyCalorieGoal") private var calorieGoal = 2_000
+    @AppStorage(NutritionTargets.Keys.calories) private var calorieGoal = 2_000
+    /// Macro goals in grams; 0 until goals are set up.
+    @AppStorage(NutritionTargets.Keys.protein) private var proteinGoal = 0
+    @AppStorage(NutritionTargets.Keys.carbohydrates) private var carbGoal = 0
+    @AppStorage(NutritionTargets.Keys.fat) private var fatGoal = 0
+    @AppStorage(NutritionTargets.Keys.checkInHandled) private var checkInHandled = 0.0
+    @Query(sort: \BodyMeasurement.date, order: .reverse) private var measurements: [BodyMeasurement]
+    @State private var showingGoals = false
     @State private var showingManualEntry = false
     @State private var showingFoodSearch = false
     @State private var showingBarcodeScanner = false
@@ -29,6 +36,23 @@ struct NutritionView: View {
 
     private var dayTitle: String { NutritionLog.title(for: selectedDay) }
 
+    /// A suggested calorie goal from recent food and weight, at most once a week.
+    private var checkIn: CalorieCheckIn? {
+        let weekAgo = Date.now.addingTimeInterval(-7 * 86_400).timeIntervalSince1970
+        guard checkInHandled < weekAgo, let profile = NutritionProfile.load() else { return nil }
+        return CalorieCheckIn.evaluate(entries: entries, weights: measurements,
+                                       profile: profile, currentGoal: calorieGoal)
+    }
+
+    /// Uses the suggested calories and recalculates macros for them.
+    private func apply(_ checkIn: CalorieCheckIn) {
+        guard let profile = NutritionProfile.load() else { return }
+        withAnimation {
+            NutritionCalculator.targets(profile, calories: Double(checkIn.suggestedCalories)).save(isCustom: true)
+            checkInHandled = Date.now.timeIntervalSince1970
+        }
+    }
+
     var body: some View {
         NavigationStack {
             List {
@@ -41,10 +65,25 @@ struct NutritionView: View {
                         goal: calorieGoal,
                         protein: totals.protein,
                         carbohydrates: totals.carbohydrates,
-                        fat: totals.fat
+                        fat: totals.fat,
+                        macroGoals: proteinGoal > 0 ? (proteinGoal, carbGoal, fatGoal) : nil
                     )
                 }
                 .themedRows()
+
+                if proteinGoal == 0 {
+                    Section {
+                        NutritionGoalsBanner { showingGoals = true }
+                    }
+                    .themedRows()
+                } else if let checkIn {
+                    Section {
+                        CalorieCheckInCard(checkIn: checkIn, currentGoal: calorieGoal,
+                                           onApply: { apply(checkIn) },
+                                           onDismiss: { checkInHandled = Date.now.timeIntervalSince1970 })
+                    }
+                    .themedRows()
+                }
 
                 Section(Calendar.current.isDateInToday(selectedDay)
                         ? String(localized: "Add food")
@@ -111,6 +150,23 @@ struct NutritionView: View {
             .environment(\.nutritionLogDay, selectedDay)
             .navigationTitle("Nutrition")
             .themedScreen()
+            .toolbar {
+                Button {
+                    showingGoals = true
+                } label: {
+                    Label("Nutrition Goals", systemImage: "target")
+                }
+            }
+            .sheet(isPresented: $showingGoals) {
+                NavigationStack {
+                    NutritionGoalsView()
+                        .toolbar {
+                            ToolbarItem(placement: .cancellationAction) {
+                                Button("Cancel") { showingGoals = false }
+                            }
+                        }
+                }
+            }
             .overlay {
                 if isAnalyzing {
                     ZStack {
@@ -233,6 +289,8 @@ private struct NutritionSummaryCard: View {
     let protein: Double
     let carbohydrates: Double
     let fat: Double
+    /// Protein, carbs and fat goals in grams, once set up.
+    var macroGoals: (protein: Int, carbohydrates: Int, fat: Int)?
 
     private var progress: Double {
         guard goal > 0 else { return 0 }
@@ -270,9 +328,9 @@ private struct NutritionSummaryCard: View {
             }
 
             HStack {
-                MacroValue(title: "Protein", value: protein, color: .blue)
-                MacroValue(title: "Carbs", value: carbohydrates, color: .orange)
-                MacroValue(title: "Fat", value: fat, color: .purple)
+                MacroValue(title: "Protein", value: protein, goal: macroGoals?.protein, color: .blue)
+                MacroValue(title: "Carbs", value: carbohydrates, goal: macroGoals?.carbohydrates, color: .orange)
+                MacroValue(title: "Fat", value: fat, goal: macroGoals?.fat, color: .purple)
             }
         }
         .padding(.vertical, 8)
@@ -282,6 +340,8 @@ private struct NutritionSummaryCard: View {
 private struct MacroValue: View {
     let title: LocalizedStringKey
     let value: Double
+    /// Goal in grams; with one, shows "120 / 160 g" and a progress bar.
+    var goal: Int?
     let color: Color
 
     var body: some View {
@@ -292,9 +352,18 @@ private struct MacroValue: View {
             Text(title)
                 .font(.caption)
                 .foregroundStyle(.secondary)
-            Text("grams")
-                .font(.caption2)
-                .foregroundStyle(.tertiary)
+            if let goal, goal > 0 {
+                ProgressView(value: min(value, Double(goal)), total: Double(goal))
+                    .tint(color)
+                    .padding(.horizontal, 8)
+                Text("of \(goal) g")
+                    .font(.caption2)
+                    .foregroundStyle(.tertiary)
+            } else {
+                Text("grams")
+                    .font(.caption2)
+                    .foregroundStyle(.tertiary)
+            }
         }
         .frame(maxWidth: .infinity)
     }

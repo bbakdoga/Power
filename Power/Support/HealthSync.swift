@@ -27,6 +27,50 @@ final class HealthSync {
         }
     }
 
+    /// Age, sex and height from Health, used to fill in nutrition goals.
+    struct Characteristics {
+        var birthYear: Int?
+        var sex: NutritionProfile.Sex?
+        var heightCm: Double?
+        var weightKg: Double?
+    }
+
+    /// Asks to read birth date, sex, height and weight (only those not asked before),
+    /// then returns whatever Health has. Anything not shared comes back as nil.
+    func readCharacteristics() async -> Characteristics {
+        var result = Characteristics()
+        guard isAvailable else { return result }
+        let height = HKQuantityType(.height)
+        let types: Set<HKObjectType> = [HKCharacteristicType(.dateOfBirth), HKCharacteristicType(.biologicalSex),
+                                        height, bodyMass]
+        do {
+            try await store.requestAuthorization(toShare: [], read: types)
+        } catch {
+            print("Health authorization failed: \(error)")
+            return result
+        }
+        // Each read throws or returns "not set" if the person didn't share it.
+        if let birth = try? store.dateOfBirthComponents() {
+            result.birthYear = birth.year
+        }
+        switch (try? store.biologicalSex())?.biologicalSex {
+        case .male: result.sex = .male
+        case .female: result.sex = .female
+        default: break
+        }
+        result.heightCm = await latestValue(of: height, unit: .meterUnit(with: .centi))
+        result.weightKg = await latestValue(of: bodyMass, unit: kilograms)
+        return result
+    }
+
+    private func latestValue(of type: HKQuantityType, unit: HKUnit) async -> Double? {
+        let descriptor = HKSampleQueryDescriptor(
+            predicates: [.quantitySample(type: type)],
+            sortDescriptors: [SortDescriptor(\.endDate, order: .reverse)],
+            limit: 1)
+        return try? await descriptor.result(for: store).first?.quantity.doubleValue(for: unit)
+    }
+
     func saveWorkout(start: Date, end: Date) {
         guard isAvailable, end > start else { return }
         Task {
