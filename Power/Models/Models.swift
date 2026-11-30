@@ -314,7 +314,9 @@ final class TrainingProgram {
     func makeMain(in context: ModelContext) {
         let programs = (try? context.fetch(FetchDescriptor<TrainingProgram>())) ?? []
         for program in programs { program.isMain = program == self }
+        let oldGoal = UserDefaults.standard.object(forKey: Profile.weeklyGoalKey) as? Int ?? 3
         UserDefaults.standard.set(daysPerWeek, forKey: Profile.weeklyGoalKey)
+        WeeklyGoalHistory.change(from: oldGoal, to: daysPerWeek)
     }
 }
 

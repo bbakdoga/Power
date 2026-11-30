@@ -986,6 +986,7 @@
       }
     },
     "%lld week streak" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "variations" : {
@@ -1186,6 +1187,46 @@
                 "stringUnit" : {
                   "state" : "machine_translated",
                   "value" : "%lld workouts in the last 12 months"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld-week streak" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld-week streak"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld-week streak"
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Woche in Folge"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Wochen in Folge"
                 }
               }
             }
@@ -4192,6 +4233,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ziel-Check"
+          }
+        }
+      }
+    },
+    "Goal met %lld weeks in a row" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Goal met %lld week in a row"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Goal met %lld weeks in a row"
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Ziel %lld Woche in Folge erreicht"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Ziel %lld Wochen in Folge erreicht"
+                }
+              }
+            }
           }
         }
       }
