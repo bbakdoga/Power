@@ -15,6 +15,13 @@ struct ProfileView: View {
     @AppStorage(Profile.weeklyGoalKey) private var weeklyGoal = 3
     @AppStorage(Profile.bigLiftsKey) private var bigLiftNames = Profile.defaultBigLifts.joined(separator: "|")
     @AppStorage(Profile.photoVersionKey) private var photoVersion = 0
+    @AppStorage(NutritionTargets.Keys.calories) private var calorieGoal = 2_000
+    @AppStorage(NutritionTargets.Keys.protein) private var proteinGoal = 0
+
+    /// "2,800 kcal" once goals are set up, otherwise "Set Up".
+    private var calorieGoalText: String {
+        proteinGoal > 0 ? String(localized: "\(calorieGoal) kcal") : String(localized: "Set Up")
+    }
     @State private var photo: UIImage?
     @State private var range: StatsRange = .month
     @State private var editing = false
@@ -116,6 +123,15 @@ struct ProfileView: View {
                             Label("Body measurements", systemImage: "figure")
                         }
                     }
+                    NavigationLink {
+                        NutritionGoalsView()
+                    } label: {
+                        LabeledContent {
+                            Text(calorieGoalText)
+                        } label: {
+                            Label("Nutrition goals", systemImage: "target")
+                        }
+                    }
                 }
                 .themedRows()
             }
@@ -127,6 +143,8 @@ struct ProfileView: View {
             .toolbar {
                 Button("Edit") { editing = true }
             }
+            // Before any goal change is recorded, today's goal is the goal for past weeks.
+            .onAppear { WeeklyGoalHistory.seedIfNeeded(weeklyGoal) }
             .sheet(isPresented: $editing) {
                 EditProfileView()
             }
@@ -295,7 +313,9 @@ private struct WeeklyGoalCard: View {
         let thisWeek = Calendar.current.dateInterval(of: .weekOfYear, for: .now)
         let done = workouts.filter { thisWeek?.contains($0.startDate) ?? false }.count
         let progress = min(Double(done) / Double(max(goal, 1)), 1)
-        let streak = WorkoutStats.goalStreak(workouts, goal: goal)
+        let goalStreak = WorkoutStats.goalStreak(workouts, goal: goal)
+        // Same number as "Week streak" in the weekly summary.
+        let trainingStreak = WorkoutStats.weekStreak(workouts)
         let remaining = max(goal - done, 0)
 
         HStack(spacing: 20) {
@@ -322,9 +342,12 @@ private struct WeeklyGoalCard: View {
                      ? String(localized: "Goal reached! 🎉")
                      : String(localized: "\(remaining) more to reach your goal"))
                     .font(.headline)
-                Label(String(localized: "\(streak) week streak"), systemImage: "flame.fill")
+                Label(String(localized: "\(trainingStreak)-week streak"), systemImage: "flame.fill")
                     .font(.subheadline)
-                    .foregroundStyle(streak > 0 ? Color.orange : Color.secondary)
+                    .foregroundStyle(trainingStreak > 0 ? Color.orange : Color.secondary)
+                Label(String(localized: "Goal met \(goalStreak) weeks in a row"), systemImage: "target")
+                    .font(.subheadline)
+                    .foregroundStyle(goalStreak > 0 ? Color.accentColor : Color.secondary)
                 Text("Goal: \(goal) workouts a week")
                     .font(.caption)
                     .foregroundStyle(.secondary)
@@ -612,6 +635,9 @@ struct EditProfileView: View {
 
                 Section {
                     Stepper("\(weeklyGoal) workouts a week", value: $weeklyGoal, in: 1...7)
+                        .onChange(of: weeklyGoal) { old, new in
+                            WeeklyGoalHistory.change(from: old, to: new)
+                        }
                 } header: {
                     Text("Weekly goal")
                 } footer: {
